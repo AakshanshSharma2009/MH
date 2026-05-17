@@ -8,7 +8,6 @@ import { DonateModal } from "@/components/campaigns/DonateModal";
 import { RewardShowcase } from "@/components/rewards/RewardShowcase";
 import { useCampaigns } from "@/hooks/useCampaigns";
 import { Campaign } from "@/types/campaign";
-import { isMissingConfig } from "@/config/env";
 
 export default function HomePage() {
   const { campaigns } = useCampaigns();
@@ -20,19 +19,6 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 flex flex-col gap-12">
-
-      {/* ── Config warning banner ── */}
-      {isMissingConfig && (
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-5 py-4 flex gap-3 items-start animate-fade-in">
-          <span className="text-amber-400 text-xl shrink-0">⚠️</span>
-          <div>
-            <p className="text-amber-300 font-semibold text-sm">Setup Required</p>
-            <p className="text-amber-400/70 text-xs mt-0.5">
-              Copy <code className="bg-amber-500/20 px-1 rounded">.env.example</code> → <code className="bg-amber-500/20 px-1 rounded">.env.local</code> and fill in your WalletConnect Project ID and contract addresses.
-            </p>
-          </div>
-        </div>
-      )}
 
       {/* ── Hero ── */}
       <section className="flex flex-col items-center text-center gap-6 pt-6">
@@ -88,13 +74,16 @@ export default function HomePage() {
             { step: "02", icon: "💸", title: "Pay in Mock USD",    desc: "The UGF modal quotes the gas cost and settles in TYI_MOCK_USD." },
             { step: "03", icon: "🏅", title: "Earn NFT Badge",     desc: "Your donation mints a Bronze, Silver, or Gold badge on-chain." },
           ].map(({ step, icon, title, desc }) => (
-            <div key={step} className="glass rounded-2xl p-5 flex flex-col gap-3">
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">{icon}</span>
-                <span className="text-xs font-bold text-violet-400 tracking-widest">STEP {step}</span>
+            <div key={step} className="group relative rounded-2xl border border-white/5 bg-slate-900/60 backdrop-blur-xl p-6 flex flex-col gap-3 overflow-hidden transition-all duration-500 hover:border-violet-500/40 hover:-translate-y-1 hover:shadow-[0_10px_40px_rgba(139,92,246,0.2)]">
+              {/* Subtle hover gradient */}
+              <div className="absolute inset-0 bg-gradient-to-br from-violet-600/0 to-indigo-600/0 group-hover:from-violet-600/10 group-hover:to-indigo-600/10 transition-colors duration-500" />
+              
+              <div className="relative z-10 flex items-center gap-3 mb-1">
+                <span className="text-3xl filter drop-shadow-md group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">{icon}</span>
+                <span className="text-xs font-black text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-indigo-400 tracking-[0.2em]">STEP {step}</span>
               </div>
-              <h3 className="font-bold text-white">{title}</h3>
-              <p className="text-slate-400 text-sm leading-relaxed">{desc}</p>
+              <h3 className="relative z-10 font-bold text-white text-lg group-hover:text-violet-100 transition-colors">{title}</h3>
+              <p className="relative z-10 text-slate-400 text-sm leading-relaxed group-hover:text-slate-300 transition-colors">{desc}</p>
             </div>
           ))}
         </div>

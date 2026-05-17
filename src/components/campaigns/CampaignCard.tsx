@@ -13,11 +13,13 @@ export function CampaignCard({ campaign, onDonate }: CampaignCardProps) {
   const { title, description, category, goal, raised, donors, emoji, color } = campaign;
 
   return (
-    <div className="group relative flex flex-col rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-sm overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/30 hover:shadow-[0_8px_32px_rgba(139,92,246,0.15)]">
-      {/* Header gradient band */}
-      <div className={cn("relative h-28 bg-gradient-to-br flex items-center justify-center", color)}>
-        <span className="text-5xl drop-shadow-lg">{emoji}</span>
-        <span className="absolute top-3 right-3 rounded-full bg-black/30 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm">
+    <div className="group relative flex flex-col rounded-2xl border border-white/10 bg-slate-900/60 backdrop-blur-md overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:border-violet-500/50 hover:shadow-[0_12px_40px_rgba(139,92,246,0.25)] hover:bg-slate-800/80">
+      {/* Header gradient band with animated scale */}
+      <div className={cn("relative h-32 flex items-center justify-center overflow-hidden")}>
+        <div className={cn("absolute inset-0 bg-gradient-to-br transition-transform duration-700 group-hover:scale-110 opacity-90", color)} />
+        <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500" />
+        <span className="relative z-10 text-6xl drop-shadow-xl group-hover:scale-110 transition-transform duration-500">{emoji}</span>
+        <span className="absolute top-3 right-3 z-10 rounded-full bg-black/40 border border-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-white backdrop-blur-md shadow-lg group-hover:bg-black/60 transition-colors">
           {category}
         </span>
       </div>

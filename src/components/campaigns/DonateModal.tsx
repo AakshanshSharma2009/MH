@@ -7,7 +7,7 @@ import { UGFPaymentButton } from "@/components/ugf/UGFPaymentButton";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { formatUSD, cn } from "@/lib/utils";
 
-const PRESET_AMOUNTS = [10, 25, 50, 100];
+const PRESET_AMOUNTS = [0.1, 0.5, 1, 5];
 
 interface DonateModalProps {
   campaign: Campaign;
@@ -15,7 +15,7 @@ interface DonateModalProps {
 }
 
 export function DonateModal({ campaign, onClose }: DonateModalProps) {
-  const [amount, setAmount] = useState(25);
+  const [amount, setAmount] = useState(0.5);
   const [customAmount, setCustomAmount] = useState("");
   const [stage, setStage] = useState<UGFStage>("idle");
   const [errorMsg, setErrorMsg] = useState<string | undefined>();
@@ -79,29 +79,31 @@ export function DonateModal({ campaign, onClose }: DonateModalProps) {
                       key={a}
                       onClick={() => { setAmount(a); setCustomAmount(""); }}
                       className={cn(
-                        "rounded-xl py-2.5 text-sm font-semibold border transition-all",
+                        "rounded-xl py-2.5 text-sm font-bold border transition-all duration-300 relative overflow-hidden",
                         amount === a && !customAmount
-                          ? "bg-violet-500/20 border-violet-400 text-violet-200"
-                          : "bg-slate-800 border-white/10 text-slate-400 hover:border-white/20 hover:text-white"
+                          ? "bg-violet-600/20 border-violet-400 text-violet-100 shadow-[0_0_15px_rgba(139,92,246,0.4)] scale-105 z-10"
+                          : "bg-slate-800/80 border-white/5 text-slate-400 hover:border-violet-500/30 hover:bg-slate-800 hover:text-white"
                       )}
                     >
+                      {amount === a && !customAmount && <div className="absolute inset-0 bg-gradient-to-t from-violet-500/20 to-transparent pointer-events-none" />}
                       ${a}
                     </button>
                   ))}
                 </div>
                 <input
                   type="number"
-                  min={1}
+                  min={0.1}
+                  step={0.1}
                   placeholder="Custom amount…"
                   value={customAmount}
                   onChange={(e) => { setCustomAmount(e.target.value); setAmount(0); }}
-                  className="w-full rounded-xl bg-slate-800 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-violet-500 transition-colors"
+                  className="w-full rounded-xl bg-slate-900/50 border border-white/10 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-400 transition-all shadow-inner"
                 />
               </div>
 
               {/* Badge tier hint */}
               <div className="flex gap-3 text-xs">
-                {[["🥉 Bronze", "$10+"], ["🥈 Silver", "$50+"], ["🥇 Gold", "$100+"]].map(([tier, req]) => (
+                {[["🥉 Bronze", "$0.1+"], ["🥈 Silver", "$1+"], ["🥇 Gold", "$5+"]].map(([tier, req]) => (
                   <div
                     key={tier}
                     className={cn(
